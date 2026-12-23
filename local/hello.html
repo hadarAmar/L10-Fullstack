@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hadar's Local Server</title>
+<style>
+body {
+  background: #f8f5f2;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  padding: 60px 20px;
+  color: #40332e;
+}
+</style>
+</head>
+<body>
+<h1>You are now inside my laptop!</h1>
+<p>Hadar Amar | Cloudflare Tunnel | L10</p>
+<h2 id="clock"></h2>
+<script>
+function updateClock() {
+  document.getElementById("clock").textContent =
+    new Date().toLocaleTimeString();
+}
+updateClock();
+setInterval(updateClock, 1000);
+</script>
+</body>
+</html>

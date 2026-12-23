@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hadar Amar | AI Fashion Lab</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f8f5f2;
+  color: #292524;
+}
+main {
+  max-width: 900px;
+  margin: auto;
+  padding: 60px 24px;
+}
+h1 { font-size: clamp(36px, 7vw, 60px); }
+h2 { margin-top: 40px; }
+p { line-height: 1.8; }
+.tag { color: #98725c; letter-spacing: 2px; }
+.hero {
+  background: #eee4dc;
+  padding: 40px 28px;
+  border-radius: 24px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+.card {
+  background: white;
+  padding: 24px;
+  border-radius: 18px;
+  border: 1px solid #e8dfd8;
+}
+button {
+  background: #40332e;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 15px 24px;
+  font-size: 16px;
+  cursor: pointer;
+}
+button:disabled { opacity: .6; }
+#result {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin-top: 16px;
+}
+footer {
+  margin-top: 45px;
+  color: #776c65;
+}
+</style>
+</head>
+<body>
+<main>
+  <section class="hero">
+    <div class="tag">AI · FASHION · TECHNOLOGY</div>
+    <h1>היי, אני הדר עמר.</h1>
+    <p>סטודנטית המשלבת בין בינה מלאכותית,
+    טכנולוגיה ועולם האופנה.</p>
+    <p>AI Fashion Lab הוא פרויקט לימודי
+    הבוחן כיצד בינה מלאכותית יכולה לסייע
+    בקבלת החלטות בעולם האופנה.</p>
+  </section>
+
+  <h2>הסוכן החכם שלי</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>המלצות לבוש</h3>
+      <p>התאמת פריטים וסגנונות להעדפות המשתמש.</p>
+    </div>
+    <div class="card">
+      <h3>ניתוח טרנדים</h3>
+      <p>זיהוי מגמות וסגנונות בעולם האופנה.</p>
+    </div>
+    <div class="card">
+      <h3>ניהול מלתחה</h3>
+      <p>ארגון פריטים ויצירת שילובי לבוש.</p>
+    </div>
+  </div>
+
+  <h2>חיבור לשרת בענן</h2>
+  <div class="card">
+    <button id="apiButton">קבלת מידע מהשרת</button>
+    <div id="result" role="status">לחצי על הכפתור לקבלת תשובה.</div>
+  </div>
+
+  <footer>Hadar Amar | Full Stack · L10 · 2026</footer>
+</main>
+
+<script>
+const WORKER_URL = "https://hadar-fashion-api.hadar-yacoboviz.workers.dev/";
+
+document.getElementById("apiButton").addEventListener("click", async () => {
+  const button = document.getElementById("apiButton");
+  const result = document.getElementById("result");
+
+  if (!WORKER_URL) {
+    result.textContent = "השרת עדיין לא חובר.";
+    return;
+  }
+
+  button.disabled = true;
+  result.textContent = "מתחברת לשרת...";
+
+  try {
+    const response = await fetch(WORKER_URL);
+    if (!response.ok) throw new Error("HTTP " + response.status);
+    const data = await response.json();
+    result.textContent = JSON.stringify(data, null, 2);
+  } catch (error) {
+    result.textContent = "שגיאה בחיבור: " + error.message;
+  } finally {
+    button.disabled = false;
+  }
+});
+</script>
+</body>
+</html>
